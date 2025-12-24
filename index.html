@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <title>SideBar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Sans-serif;
+        }
+
+
+
+        .image {
+            margin-bottom: 2rem;
+            padding-left: 20px;
+
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 5rem;
+            height: 100vh;
+            background: #333;
+            color: white;
+            overflow: hidden;
+            transition: width 0.6s ease;
+            padding-top: 20px;
+            background-color: #2A00B2;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.9);
+        }
+
+        .sidebar:hover {
+            width: 18rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .sidebar ul li {
+            padding: 15px 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .has-submenu .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.9s ease;
+            margin-top: 5px;
+
+        }
+
+        .submenu li {
+            padding: 10px 20px;
+            font-size: 14px;
+            color: #A3A3A3;
+            font-size: 1rem;
+            margin-left: 30px;
+        }
+
+
+        .has-submenu:hover .submenu {
+            max-height: 300px;
+
+        }
+
+        li:hover {
+            opacity: 0.7;
+            transition: opacity 0.2s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: #A3A3A3;
+        }
+
+        .hiddenn {
+            display: none;
+        }
+
+        p {
+            color: #A3A3A3;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        p:hover {
+            color: white;
+            transition: color 0.1s ease;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar" id="sidebar">
+
+        <img src="#" alt="Logo" class="image">
+        <ul>
+            <li style="color: rgb(255, 255, 255);" class="has-submenu">
+                <div class="container">
+                    <i class="fa-solid fa-bars"></i>
+                    <p id="names" class="hiddenn">Dashborad</p>
+                </div>
+                <ul class="submenu">
+                    <li><a href="#Manual-time-entry">Manual time entry</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#service-overview">Service Overview</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <div class="container">
+                    <i class="fa-solid fa-clipboard-check" style="color: rgb(255, 255, 255);"></i>
+                    <p id="names1" class="hiddenn">Operations</p>
+                </div>
+                <ul class="submenu">
+                    <li><a href="#employee-management">Empolyee management</a></li>
+                    <li><a href="#vehicle-management">Vehicle Management</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <div class="container">
+                    <i class="fa-solid fa-square-poll-horizontal" style="color: rgb(255, 255, 255);"></i>
+                    <p id="names2" class="hiddenn">Reports</p>
+                </div>
+                <ul class="submenu">
+                    <li><a href="#employee-report">Empolyee Report</a></li>
+                    <li><a href="#vehicle-report">Vehicle Report</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <div class="container">
+                    <i class="fa-solid fa-gear" style="color: rgb(255, 255, 255);"></i>
+                    <p id="names3" class="hiddenn">Settings</p>
+                </div>
+                <ul class="submenu">
+                    <li><a href="#holiday-master">Holiday Master</a></li>
+                    <li><a href="#schedule-master">Schedule Master</a></li>
+                    <li><a href="#service-management">Service Management</a></li>
+                    <li><a href="#spareparts-management">SpareParts Management</a></li>
+                    <li><a href="#supplier-management">Supplier Management</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const names = document.getElementById("names");
+        const names1 = document.getElementById("names1");
+        const names2 = document.getElementById("names2");
+        const names3 = document.getElementById("names3");
+
+        sidebar.addEventListener("mouseover", () => {
+            sidebar.style.width = "220px";
+            names.classList.remove('hiddenn');
+            names1.classList.remove('hiddenn');
+            names2.classList.remove('hiddenn');
+            names3.classList.remove('hiddenn');
+        });
+
+        sidebar.addEventListener("mouseout", () => {
+            sidebar.style.width = "60px";
+            names.classList.add('hiddenn');
+            names1.classList.add('hiddenn');
+            names2.classList.add('hiddenn');
+            names3.classList.add('hiddenn');
+        });
+
+
+    </script>
+</body>
+
+</html>
